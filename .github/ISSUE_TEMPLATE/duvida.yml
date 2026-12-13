@@ -1,0 +1,11 @@
+name: Dúvida ou sugestão
+description: Uma pergunta sobre o uso ou uma ideia de melhoria
+labels: [question]
+body:
+  - type: textarea
+    id: texto
+    attributes:
+      label: Dúvida ou sugestão
+      description: Conte o que você quer fazer. Não inclua dados reais de clientes.
+    validations:
+      required: true

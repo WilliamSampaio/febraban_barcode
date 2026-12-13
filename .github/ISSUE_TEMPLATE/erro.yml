@@ -1,0 +1,38 @@
+name: Relatar um erro
+description: Um resultado errado ou uma falha ao usar o pacote
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Não inclua dados reais de clientes. Para vulnerabilidades, use o [relato privado](https://github.com/WilliamSampaio/febraban-barcode/security/advisories/new).
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do pacote e do Python
+      description: O comando `pip show febraban_barcode` mostra a versão do pacote.
+      placeholder: febraban_barcode 0.3.5, Python 3.12
+    validations:
+      required: true
+  - type: textarea
+    id: codigo
+    attributes:
+      label: Código que reproduz o erro
+      description: Inclua os parâmetros usados.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: obtido
+    attributes:
+      label: Resultado obtido
+      description: Cole a saída ou a mensagem de erro completa.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado
+      description: Se souber, cite a página do layout da Febraban.
+    validations:
+      required: true

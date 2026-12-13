@@ -1,11 +1,11 @@
 [tool.poetry]
 authors = ["William Sampaio <1997wbms@gmail.com>"]
-description = "Implementação em python do layout padrão de arrecadação/recebimento com utilização do código de barras da Febraban."
+description = "Biblioteca Python para gerar e ler códigos de barras de arrecadação no padrão Febraban, com linha digitável"
 license = "MIT"
 name = "febraban-barcode"
 packages = [{include = "febraban_barcode"}]
 readme = "README.md"
-version = "0.3.4"
+version = "0.3.5"
 
 [tool.poetry.urls]
 "Código" = "https://github.com/WilliamSampaio/febraban-barcode"
