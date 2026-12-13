@@ -129,3 +129,12 @@ def dac_func(codigo_moeda):
 
 def limpar_codigo_de_barras(codigo_de_barras: str):
     return ''.join([i for i in re.findall(r'\d+', codigo_de_barras)])
+
+
+def valor_em_centavos(valor: float) -> int:
+    """
+    Converte um valor em reais para centavos, arredondando para o centavo mais
+    próximo. Truncar perderia um centavo em valores como 19.99, que o float
+    guarda como 19.989999...
+    """
+    return round(valor * 100)

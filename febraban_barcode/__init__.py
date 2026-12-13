@@ -52,7 +52,7 @@ def gerar_numeracao_codigo_de_barras(
         + str_codigo_moeda
     )
 
-    str_valor = str(int(valor * 100)).zfill(11)
+    str_valor = str(fn.valor_em_centavos(valor)).zfill(11)
 
     """
     Se for utilizado o CNPJ para identificar a Empresa/Órgão, haverá uma

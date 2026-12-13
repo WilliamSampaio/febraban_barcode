@@ -1,6 +1,7 @@
 from datetime import datetime
 
 from febraban_barcode import constants as c
+from febraban_barcode.functions import valor_em_centavos
 
 
 def registro_A(
@@ -233,11 +234,11 @@ def registro_G(
 
     if not isinstance(valor_recebido, float):
         raise Exception('Campo G.06 Inválido. O campo deve ser um float.')
-    registro_g += str(int(valor_recebido * 100)).zfill(12)
+    registro_g += str(valor_em_centavos(valor_recebido)).zfill(12)
 
     if not isinstance(valor_tarifa, float):
         raise Exception('Campo G.07 Inválido. O campo deve ser um float.')
-    registro_g += str(int(valor_tarifa * 100)).zfill(7)
+    registro_g += str(valor_em_centavos(valor_tarifa)).zfill(7)
 
     if not isinstance(nsr, int):
         raise Exception('Campo G.08 Inválido. O campo deve ser um int.')
@@ -318,7 +319,7 @@ def registro_Z(total_registros=0, valor_total_registros=0.0, reservado=''):
 
     if not isinstance(valor_total_registros, float):
         raise Exception('Campo Z.03 Inválido. O campo deve ser um float.')
-    registro_z += str(int(valor_total_registros * 100)).zfill(17)
+    registro_z += str(valor_em_centavos(valor_total_registros)).zfill(17)
 
     if len(reservado) > 126:
         raise Exception(
