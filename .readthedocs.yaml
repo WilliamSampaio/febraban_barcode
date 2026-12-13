@@ -11,7 +11,7 @@ build:
 
   jobs:
     post_create_environment:
-      - "pip install poetry"
+      - "pip install poetry poetry-plugin-export"
       - "poetry export --without-hashes --with=doc --format=requirements.txt > requirements_doc.txt"
 
     post_install:
