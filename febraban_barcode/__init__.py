@@ -34,7 +34,8 @@ def gerar_numeracao_codigo_de_barras(
 
     Args:
         produto: Identificação do produto. Use `PRODUTO_ARRECADACAO`.
-        segmento: Segmento da empresa ou órgão, uma das constantes `SEGMENTO_*`.
+        segmento: Segmento da empresa ou órgão, uma das constantes
+            `SEGMENTO_*`.
         codigo_moeda: Tipo de valor e módulo do dígito verificador, uma das
             constantes `MODULO10_*` ou `MODULO11_*`.
         valor: Valor em reais, ou a quantidade de moeda.

@@ -295,7 +295,9 @@ def registro_G(
     return registro_g
 
 
-def registro_Z(total_registros=0, valor_total_registros=0.0, reservado='') -> str:
+def registro_Z(
+    total_registros=0, valor_total_registros=0.0, reservado=''
+) -> str:
     """
     REGISTRO “Z” - TRAILLER
 
