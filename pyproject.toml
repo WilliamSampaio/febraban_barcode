@@ -5,10 +5,10 @@ license = "MIT"
 name = "febraban-barcode"
 packages = [{include = "febraban_barcode"}]
 readme = "README.md"
-version = "0.3.1"
+version = "0.3.2"
 
 [tool.poetry.urls]
-"Código" = "https://github.com/WilliamSampaio/febraban_barcode"
+"Código" = "https://github.com/WilliamSampaio/febraban-barcode"
 "Documentação" = "https://febraban-barcode.readthedocs.io/"
 
 [tool.poetry.dependencies]

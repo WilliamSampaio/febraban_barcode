@@ -1,6 +1,6 @@
 site_name: Febraban Barcode
-repo_url: https://github.com/WilliamSampaio/febraban_barcode
-repo_name: WilliamSampaio/febraban_barcode
+repo_url: https://github.com/WilliamSampaio/febraban-barcode
+repo_name: WilliamSampaio/febraban-barcode
 edit_uri: tree/master/docs
 
 theme:
