@@ -9,9 +9,11 @@
 
 Implementação em python do layout padrão de arrecadação/recebimento com utilização do código de barras da Febraban.
 
-A arrecadação de tributos/taxas estaduais e municipais e contas de concessionárias de serviços públicos com código de barras segue as especificações técnicas definidas pela Febraban - Federação Brasileira de Bancos, atualmente na versão 7 do layout.
+A arrecadação de tributos/taxas estaduais e municipais e contas de concessionárias de serviços públicos com código de barras segue as especificações técnicas definidas pela Febraban - Federação Brasileira de Bancos. A versão atual do layout é a 8, em vigor desde 01/06/2026.
 
-[Layout Padrão de Arrecadação/Recebimento com Utilização do Código de Barras - versão 7](https://portal.febraban.org.br/pagina/3327/33/pt-br/layout-codigo-barras)
+Este pacote foi feito com base na versão 7. A versão 8 mantém a estrutura do código de barras e esclarece que o CNPJ alfanumérico não pode ser usado para identificar a empresa.
+
+[Layouts da Febraban](https://portal.febraban.org.br/pagina/3425/33/pt-br/layout-febraban): procure por "Layout Padrão de Arrecadação/Recebimento com Utilização do Código de Barras".
 
 Com este pacote é possível:
 
@@ -35,77 +37,67 @@ pip install febraban_barcode
 ```python
 from datetime import date
 
-from tinydb import TinyDB
-
-from febraban_barcode import (
-    calcular_dac,
-    decode_codigo_de_barras,
-    gerar_numeracao_codigo_de_barras,
-)
-from febraban_barcode.base64 import base64_png, base64_svg, html_base64_img
+from febraban_barcode import calcular_dac, gerar_numeracao_codigo_de_barras
 from febraban_barcode.constants import (
     MODULO10_VALOR_EFETIVO,
     PRODUTO_ARRECADACAO,
     SEGMENTO_TELECOMUNICACOES,
 )
+from febraban_barcode.image import image_png
+
+# Gera o código de barras
+codigo_de_barras = gerar_numeracao_codigo_de_barras(
+    produto=PRODUTO_ARRECADACAO,
+    segmento=SEGMENTO_TELECOMUNICACOES,
+    codigo_moeda=MODULO10_VALOR_EFETIVO,
+    valor=10.99,
+    id_empresa_orgao='1042',  # troque pelo código da sua empresa ou órgão
+    vencimento=date(2023, 12, 31),
+    dados_campo_livre='54321',
+)
+print(codigo_de_barras)
+# 84670000000109910422023123100000000000054321
+
+# Gera a linha digitável
+linha_digitavel = calcular_dac(codigo_de_barras)
+print(linha_digitavel)
+# 84670000000 9   10991042202 0   31231000000 4   00000054321 5
+
+# Gera a imagem em PNG
+image_png('codigo_de_barras.png', codigo_de_barras, linha_digitavel)
+```
+
+### Outros usos
+
+Os exemplos abaixo continuam o código anterior.
+
+Ler e validar um código de barras ou uma linha digitável:
+
+```python
+from febraban_barcode import decode_codigo_de_barras
+
+dados = decode_codigo_de_barras(linha_digitavel, as_dict=True)
+print(dados['valido'], dados['valor_efetivo_referencia'], dados['vencimento'])
+# True 10.99 2023-12-31
+```
+
+Gerar a imagem em SVG, ou em base64 para usar em HTML:
+
+```python
+from febraban_barcode.base64 import base64_png, base64_svg, html_base64_img
+from febraban_barcode.image import image_svg
+
+image_svg('codigo_de_barras.svg', codigo_de_barras, linha_digitavel)
+
+html_base64_img('png.html', base64_png(codigo_de_barras, linha_digitavel))
+html_base64_img('svg.html', base64_svg(codigo_de_barras, linha_digitavel))
+```
+
+Calcular só os dígitos verificadores:
+
+```python
 from febraban_barcode.functions import calc_dac_modulo10, calc_dac_modulo11
-from febraban_barcode.image import image_png, image_svg
 
-if __name__ == '__main__':
-
-    # Gera o código de barras
-    codigo_de_barras = gerar_numeracao_codigo_de_barras(
-        produto=PRODUTO_ARRECADACAO,
-        segmento=SEGMENTO_TELECOMUNICACOES,
-        codigo_moeda=MODULO10_VALOR_EFETIVO,
-        valor=10.99,
-        id_empresa_orgao='1042',
-        vencimento=date(2023, 12, 31),
-        dados_campo_livre='54321',
-    )
-    print(codigo_de_barras)
-
-    # Gera linha digitável
-    codigo_de_barras_com_dac = calcular_dac(codigo_de_barras)
-    print(codigo_de_barras_com_dac)
-
-    # Decodifica o código de barras
-    decode_codigo_de_barras(codigo_de_barras)
-
-    # Decodifica o código de barras e grava em um json
-    db = TinyDB('db.json')
-    db.insert(decode_codigo_de_barras(codigo_de_barras_com_dac, True))
-
-    # Calcula o módulo 10 de 01230067896
-    print(calc_dac_modulo10('01230067896'))  # 3
-
-    # Calcula o módulo 11 de 01230067896
-    print(calc_dac_modulo11('01230067896'))  # 0
-
-    # Gera o código de barras em PNG
-    image_png(
-        filename='codigo_de_barras.png',
-        codigo_de_barras=codigo_de_barras,
-        linha_digitavel=codigo_de_barras_com_dac,
-    )
-
-    # Gera o código de barras em SVG
-    image_svg(
-        filename='codigo_de_barras.svg',
-        codigo_de_barras=codigo_de_barras,
-        linha_digitavel=codigo_de_barras_com_dac,
-    )
-
-    # Gera o código de barras em base64 PNG para utilização em html
-    html_base64_img(
-        'index1.html',
-        base64_png(codigo_de_barras, linha_digitavel=codigo_de_barras_com_dac),
-    )
-
-    # Gera o código de barras em base64 SVG para utilização em html
-    html_base64_img(
-        'index2.html',
-        base64_svg(codigo_de_barras, linha_digitavel=codigo_de_barras_com_dac),
-    )
-
+print(calc_dac_modulo10('01230067896'))  # 3
+print(calc_dac_modulo11('01230067896'))  # 0
 ```
