@@ -11,7 +11,7 @@ Implementação em python do layout padrão de arrecadação/recebimento com uti
 
 A arrecadação de tributos/taxas estaduais e municipais e contas de concessionárias de serviços públicos com código de barras segue as especificações técnicas definidas pela Febraban - Federação Brasileira de Bancos. A versão atual do layout é a 8, em vigor desde 01/06/2026.
 
-Este pacote foi feito com base na versão 7. A versão 8 mantém a estrutura do código de barras e esclarece que o CNPJ alfanumérico não pode ser usado para identificar a empresa.
+O código de barras segue a versão 7. A versão 8 mantém a mesma estrutura e esclarece que o CNPJ alfanumérico não pode ser usado para identificar a empresa.
 
 [Layouts da Febraban](https://portal.febraban.org.br/pagina/3425/33/pt-br/layout-febraban): procure por "Layout Padrão de Arrecadação/Recebimento com Utilização do Código de Barras".
 
@@ -25,12 +25,22 @@ Com este pacote é possível:
 * Gerar imagem do código de barras em SVG
 * Gerar imagem em base64 PNG para uso em HTML
 * Gerar imagem em base64 SVG para uso em HTML
+* Ler e validar códigos de barras e linhas digitáveis
+* Montar os registros A, G e Z do arquivo de retorno, na versão 5 do layout
+
+## Quando usar
+
+Use para guias de **arrecadação**: tributos, taxas e contas de concessionárias, como água, luz e telefone. São os códigos que começam com 8.
+
+**Não serve para boleto bancário de cobrança**, que segue outro layout.
 
 ## Instalação
 
 ```bash
 pip install febraban_barcode
 ```
+
+Requer Python 3.11 ou mais novo.
 
 ## Utilização
 
@@ -101,3 +111,15 @@ from febraban_barcode.functions import calc_dac_modulo10, calc_dac_modulo11
 print(calc_dac_modulo10('01230067896'))  # 3
 print(calc_dac_modulo11('01230067896'))  # 0
 ```
+
+## Documentação e ajuda
+
+* [Referência das funções](https://febraban-barcode.readthedocs.io/pt-br/stable/referencia/) e [arquivo de retorno](https://febraban-barcode.readthedocs.io/pt-br/stable/arquivo-de-retorno/)
+* [Versões e mudanças](https://github.com/WilliamSampaio/febraban-barcode/releases)
+* [Dúvidas e erros](https://github.com/WilliamSampaio/febraban-barcode/issues): informe a versão do pacote, os parâmetros usados e o resultado esperado. Não inclua dados reais de clientes
+* [Relatar uma vulnerabilidade em privado](https://github.com/WilliamSampaio/febraban-barcode/security/advisories/new)
+* [Como contribuir](https://github.com/WilliamSampaio/febraban-barcode/blob/master/CONTRIBUTING.md)
+
+## Licença
+
+[MIT](https://github.com/WilliamSampaio/febraban-barcode/blob/master/LICENSE)
