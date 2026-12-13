@@ -9,6 +9,7 @@ from barcode.writer import ImageWriter, SVGWriter
 def base64_png(
     codigo_de_barras: str, linha_digitavel: str | None = None
 ) -> str:
+    """Retorna a imagem PNG em base64, pronta para o `src` de uma tag `img`."""
     data = BytesIO()
     ITF(codigo_de_barras, writer=ImageWriter()).write(
         data,
@@ -29,6 +30,7 @@ def base64_png(
 def base64_svg(
     codigo_de_barras: str, linha_digitavel: str | None = None
 ) -> str:
+    """Retorna a imagem SVG em base64, pronta para o `src` de uma tag `img`."""
     data = BytesIO()
     ITF(codigo_de_barras, writer=SVGWriter()).write(
         data,
@@ -47,5 +49,6 @@ def base64_svg(
 
 
 def html_base64_img(filename: str | Path, base64: str) -> None:
+    """Salva um arquivo HTML com a imagem em base64."""
     with open(filename, 'w') as f:
         f.write("<img src='{}'>".format(base64))

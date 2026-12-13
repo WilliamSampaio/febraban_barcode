@@ -30,10 +30,26 @@ def gerar_numeracao_codigo_de_barras(
     incluir_dac: bool = False,
 ) -> str:
     """
-    Identificação da Empresa/Órgão:
-        4  posições: Código Febraban ou código de compensação
-        8  posições: (Empresa/Órgão) CNPJ ou primeiras oito posições do
-        cadastro geral de contribuintes do Ministério da Fazenda
+    Gera a numeração de 44 posições do código de barras.
+
+    Args:
+        produto: Identificação do produto. Use `PRODUTO_ARRECADACAO`.
+        segmento: Segmento da empresa ou órgão, uma das constantes `SEGMENTO_*`.
+        codigo_moeda: Tipo de valor e módulo do dígito verificador, uma das
+            constantes `MODULO10_*` ou `MODULO11_*`.
+        valor: Valor em reais, ou a quantidade de moeda.
+        id_empresa_orgao: 4 posições para o código Febraban ou de compensação,
+            ou as 8 primeiras posições do CNPJ numérico.
+        dados_campo_livre: Dados de uso da empresa, completados com zeros à
+            esquerda.
+        vencimento: Data de vencimento, gravada no início do campo livre.
+        incluir_dac: Se True, retorna a linha digitável.
+
+    Raises:
+        Exception: Identificação da empresa ou código de moeda inválido.
+
+    Returns:
+        A numeração de 44 posições, ou a linha digitável.
     """
     if id_empresa_orgao is None or len(id_empresa_orgao) not in (4, 8):
         raise Exception(
@@ -97,6 +113,18 @@ def gerar_numeracao_codigo_de_barras(
 
 
 def calcular_dac(codigo_de_barras: str) -> str:
+    """
+    Gera a linha digitável, com o dígito verificador de cada bloco.
+
+    Args:
+        codigo_de_barras: Numeração de 44 posições.
+
+    Raises:
+        Exception: Código de barras ou código de moeda inválido.
+
+    Returns:
+        Os quatro blocos de 11 posições, cada um seguido do seu dígito.
+    """
     codigo_de_barras_limpo = fn.limpar_codigo_de_barras(codigo_de_barras)
     if len(codigo_de_barras_limpo) != 44:
         raise Exception('Código de barra inválido.')
@@ -122,6 +150,21 @@ def calcular_dac(codigo_de_barras: str) -> str:
 def decode_codigo_de_barras(
     codigo_de_barras: str, as_dict: bool = False
 ) -> None | dict:
+    """
+    Lê e valida um código de barras ou uma linha digitável de arrecadação.
+
+    Args:
+        codigo_de_barras: 44 posições do código ou 48 da linha digitável.
+        as_dict: Se True, retorna os dados. Se False, mostra o resultado na
+            tela e retorna None.
+
+    Raises:
+        Exception: Tamanho, produto, segmento ou código de moeda inválido.
+
+    Returns:
+        Os campos do código. `valido` indica se os dígitos verificadores
+        conferem, e `erro` lista os problemas encontrados.
+    """
     codigo_de_barras_limpo = fn.limpar_codigo_de_barras(codigo_de_barras)
 
     dac_blocos = []

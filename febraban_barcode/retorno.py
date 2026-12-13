@@ -15,7 +15,7 @@ def registro_A(
     versao_layout='05',
     servico='CODIGO DE BARRAS',
     reservado='',
-):
+) -> str:
     """
     REGISTRO “A” – HEADER
 
@@ -132,7 +132,7 @@ def registro_G(
     autenticacao=' ',
     forma_pagamento='0',
     reservado='',
-):
+) -> str:
     """
     REGISTRO “G” – RETORNO DAS ARRECADAÇÕES IDENTIFICADAS COM CÓDIGO DE BARRAS
 
@@ -295,7 +295,7 @@ def registro_G(
     return registro_g
 
 
-def registro_Z(total_registros=0, valor_total_registros=0.0, reservado=''):
+def registro_Z(total_registros=0, valor_total_registros=0.0, reservado='') -> str:
     """
     REGISTRO “Z” - TRAILLER
 
