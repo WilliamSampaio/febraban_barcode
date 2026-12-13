@@ -9,9 +9,11 @@
 
 Implementação em python do layout padrão de arrecadação/recebimento com utilização do código de barras da Febraban.
 
-A arrecadação de tributos/taxas estaduais e municipais e contas de concessionárias de serviços públicos com código de barras segue as especificações técnicas definidas pela Febraban - Federação Brasileira de Bancos, atualmente na versão 7 do layout.
+A arrecadação de tributos/taxas estaduais e municipais e contas de concessionárias de serviços públicos com código de barras segue as especificações técnicas definidas pela Febraban - Federação Brasileira de Bancos. A versão atual do layout é a 8, em vigor desde 01/06/2026.
 
-[Layout Padrão de Arrecadação/Recebimento com Utilização do Código de Barras - versão 7](https://portal.febraban.org.br/pagina/3327/33/pt-br/layout-codigo-barras)
+Este pacote foi feito com base na versão 7. A versão 8 mantém a estrutura do código de barras e esclarece que o CNPJ alfanumérico não pode ser usado para identificar a empresa.
+
+[Layouts da Febraban](https://portal.febraban.org.br/pagina/3425/33/pt-br/layout-febraban): procure por "Layout Padrão de Arrecadação/Recebimento com Utilização do Código de Barras".
 
 Com este pacote é possível:
 
