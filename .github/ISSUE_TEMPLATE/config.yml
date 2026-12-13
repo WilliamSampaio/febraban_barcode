@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Vulnerabilidade
+    url: https://github.com/WilliamSampaio/febraban-barcode/security/advisories/new
+    about: Relate em privado, sem abrir uma issue pública.
+  - name: Documentação
+    url: https://febraban-barcode.readthedocs.io/pt-br/stable/
+    about: Referência das funções e exemplos.

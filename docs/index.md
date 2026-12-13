@@ -7,7 +7,7 @@
 ![PyPI - Downloads](https://img.shields.io/pypi/dm/febraban-barcode?logo=pypi&logoColor=gold&style=flat-square)
 ![GitHub License](https://img.shields.io/github/license/WilliamSampaio/febraban-barcode?logo=github&style=flat-square)
 
-Implementação em python do layout padrão de arrecadação/recebimento com utilização do código de barras da Febraban.
+Biblioteca Python para gerar e ler códigos de barras de arrecadação no padrão Febraban: numeração, linha digitável com dígitos verificadores e imagem em PNG ou SVG.
 
 A arrecadação de tributos/taxas estaduais e municipais e contas de concessionárias de serviços públicos com código de barras segue as especificações técnicas definidas pela Febraban - Federação Brasileira de Bancos. A versão atual do layout é a 8, em vigor desde 01/06/2026.
 
@@ -26,7 +26,7 @@ Com este pacote é possível:
 * Gerar imagem em base64 PNG para uso em HTML
 * Gerar imagem em base64 SVG para uso em HTML
 * Ler e validar códigos de barras e linhas digitáveis
-* Montar os registros A, G e Z do arquivo de retorno, na versão 5 do layout
+* Montar os registros A, G e Z do arquivo de retorno, na versão 5 do layout. Não lê arquivos do banco nem aceita cartão ou PIX como forma de arrecadação
 
 ## Quando usar
 
